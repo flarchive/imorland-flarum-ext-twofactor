@@ -1,0 +1,203 @@
+.Button--2fa {
+    .icon {
+        display: inline;
+    }
+}
+
+.qrImage {
+    background-color: white;
+}
+
+.TwoFactorModal-tab {
+    padding: 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-right: 10px;
+    color: var(--muted-color);
+
+    &:hover {
+        color: var(--text-color);
+    }
+
+    &:last-child {
+        margin-right: 0;
+    }
+
+    &.active {
+        font-weight: bold;
+        border-bottom-color: var(--primary-color);
+        color: var(--text-color);
+    }
+}
+
+.TwoFactorEnableModal, .TwoFactorChangeDeviceModal {
+    .tabs {
+        display: flex;
+        margin-bottom: 10px;
+    }
+
+    .manualEntryCode {
+        display: block;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        white-space: normal;
+        background-color: var(--body-bg);
+        padding: 5px;
+        border: 1px solid var(--secondary-color);
+        border-radius: 5px;
+        font-size: 0.9em;
+        margin-top: 10px;
+        max-width: 100%;
+    }
+}
+
+
+.TwoFactorGrid {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    > ul, fieldset > ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .TwoFactorGrid-item {
+        display: flex;
+        padding: 16px 16px 16px 0;
+        background-color: var(--control-bg);
+        color: var(--control-color);
+
+        .TwoFactorGrid-icon {
+            --font-size: 1.6rem;
+            font-size: var(--font-size);
+            width: calc(~"var(--font-size) + 4rem");
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .TwoFactorGrid-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            margin-right: 10px;
+        }
+    
+        .TwoFactorGrid-helpText {
+            margin-top: 5px;
+        }
+
+        .TwoFactorGrid-title {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .TwoFactorGrid-value {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .TwoFactorGrid-actions {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+
+            > *:not(:first-child) {
+                margin-left: 8px;
+            }
+        }
+    }
+
+    @media @phone {
+        .TwoFactorGrid-item {
+            flex-wrap: wrap;
+            padding: 16px;
+
+            .TwoFactorGrid-icon {
+                justify-content: start;
+                padding: 8px;
+                width: auto;
+                min-width: calc(~"var(--font-size) + 4rem");
+            }
+
+            .TwoFactorGrid-actions {
+                width: auto;
+            }
+        }
+    }
+}
+
+
+.TwoFactorTestModal-result {
+    font-weight: bold;
+
+    &--passed .icon {
+        color: var(--control-success-color);
+    }
+
+    &--failed .icon {
+        color: var(--error-color);
+    }
+}
+
+.TwoFactorGrid-content:has(> .TwoFactorGrid-value > .TwoFactorSecurityKeys) {
+    min-width: 0;
+
+    > .TwoFactorGrid-value {
+        align-self: stretch;
+    }
+}
+
+.TwoFactorSecurityKeys {
+    width: 100%;
+
+    .helpText {
+        margin: 4px 0 8px;
+    }
+
+    &-list {
+        list-style: none;
+        margin: 0 0 12px;
+        padding: 0;
+    }
+
+    &-key {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--control-bg-shaded, var(--muted-more-color));
+
+        .Button {
+            margin-inline-start: auto;
+        }
+    }
+
+    &-name {
+        font-weight: bold;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    &-meta {
+        color: var(--muted-color);
+        font-size: 0.9em;
+    }
+
+    &-empty {
+        color: var(--muted-color);
+        margin: 0 0 12px;
+    }
+}
+
+.TwoFactorSecurityKey .Button {
+    margin-top: 4px;
+}
